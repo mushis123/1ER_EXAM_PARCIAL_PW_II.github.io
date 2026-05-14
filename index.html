@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1ER_EXAM_PARCIAL_PW_II</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#f0f4f8;
+      padding:20px;
+    }
+
+    .contenedor{
+      max-width:450px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:10px;
+    }
+
+    h1{
+      margin:0;
+      color:#2c3e50;
+    }
+
+    .subtitulo{
+      color:gray;
+      font-size:13px;
+    }
+
+    .info-estudiante{
+      background:#f7f9fc;
+      padding:10px;
+      border-left:4px solid #3498db;
+      margin:15px 0;
+    }
+
+    label{
+      display:block;
+      margin-top:10px;
+      font-size:14px;
+    }
+
+    input{
+      width:100%;
+      padding:8px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      box-sizing:border-box;
+    }
+
+    .error{
+      border-color:red;
+    }
+
+    .err-msg{
+      color:red;
+      font-size:12px;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      margin-top:15px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .btn-calc{
+      background:#3498db;
+      color:white;
+    }
+
+    .btn-reset{
+      display:none;
+      background:#eee;
+    }
+
+    .resultado{
+      display:none;
+      margin-top:20px;
+      padding:15px;
+      text-align:center;
+      border-radius:8px;
+    }
+
+    .visible{
+      display:block;
+    }
+
+    .ex{ background:#d4efdf; }
+    .bu{ background:#d6eaf8; }
+    .re{ background:#fcf3cf; }
+    .ma{ background:#f5b7b1; }
+
+    table{
+      width:100%;
+      margin-top:10px;
+      border-collapse:collapse;
+    }
+
+    th,td{
+      border:1px solid #ccc;
+      padding:8px;
+      text-align:center;
+    }
+
+    footer{
+      text-align:center;
+      margin-top:20px;
+      color:gray;
+      font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <h1>Calculadora de Promedio</h1>
+  <p class="subtitulo">1ER EXAMEN PARCIAL — Programación Web II</p>
+
+  <div class="info-estudiante">
+    <p><b>Estudiante:</b> Ubher Amao Atauchi</p>
+    <p><b>Carrera:</b> Ingeniería de Sistemas</p>
+  </div>
+
+  <label>Nota 1</label>
+  <input type="number" id="n1">
+  <div class="err-msg" id="err1"></div>
+
+  <label>Nota 2</label>
+  <input type="number" id="n2">
+  <div class="err-msg" id="err2"></div>
+
+  <label>Nota 3</label>
+  <input type="number" id="n3">
+  <div class="err-msg" id="err3"></div>
+
+  <label>Nota 4</label>
+  <input type="number" id="n4">
+  <div class="err-msg" id="err4"></div>
+
+  <label>Nota 5</label>
+  <input type="number" id="n5">
+  <div class="err-msg" id="err5"></div>
+
+  <button class="btn-calc" onclick="calcular()">Calcular Promedio</button>
+
+  <div class="resultado" id="resultado">
+    <h2 id="big-score">0</h2>
+    <p id="resultado-estado"></p>
+  </div>
+
+  <button class="btn-reset" id="btn-reset" onclick="resetear()">Nueva consulta</button>
+
+  <table>
+    <tr>
+      <th>Promedio</th>
+      <th>Estado</th>
+    </tr>
+    <tr><td>18 - 20</td><td>Excelente</td></tr>
+    <tr><td>14 - 17</td><td>Bueno</td></tr>
+    <tr><td>11 - 13</td><td>Regular</td></tr>
+    <tr><td>0 - 10</td><td>Malo</td></tr>
+  </table>
+
+</div>
+
+<footer>Programación Web II · 2025</footer>
+
+<script>
+  var IDS = ['n1','n2','n3','n4','n5'];
+
+  function limpiarEstados(){
+    IDS.forEach(function(id,i){
+      document.getElementById(id).classList.remove('error');
+      document.getElementById('err'+(i+1)).textContent='';
+    });
+  }
+
+  function calcular(){
+    limpiarEstados();
+
+    var suma = 0;
+    var valido = true;
+
+    IDS.forEach(function(id,i){
+      var input = document.getElementById(id);
+      var valor = parseFloat(input.value);
+
+      if(isNaN(valor) || valor<0 || valor>20){
+        input.classList.add('error');
+        document.getElementById('err'+(i+1)).textContent='Ingrese nota válida';
+        valido = false;
+      }else{
+        suma += valor;
+      }
+    });
+
+    if(!valido) return;
+
+    var promedio = (suma/5).toFixed(2);
+
+    var estado='', clase='';
+
+    if(promedio>=18){
+      estado='Excelente';
+      clase='ex';
+    }else if(promedio>=14){
+      estado='Bueno';
+      clase='bu';
+    }else if(promedio>=11){
+      estado='Regular';
+      clase='re';
+    }else{
+      estado='Malo';
+      clase='ma';
+    }
+
+    document.getElementById('big-score').textContent = promedio;
+    document.getElementById('resultado-estado').textContent = estado;
+
+    var r = document.getElementById('resultado');
+    r.className = 'resultado visible ' + clase;
+
+    document.getElementById('btn-reset').style.display='block';
+  }
+
+  function resetear(){
+    IDS.forEach(function(id){
+      document.getElementById(id).value='';
+    });
+
+    limpiarEstados();
+
+    document.getElementById('resultado').className='resultado';
+    document.getElementById('btn-reset').style.display='none';
+  }
+</script>
+
+</body>
+</html>
